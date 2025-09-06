@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">My Dashboard</h2>
+<div class="row">
+  <div class="col-md-4 text-center mb-4">
+    {% if current_user.profile_image %}
+      <img src="{{ url_for('uploaded_file', filename=current_user.profile_image) }}" class="img-fluid rounded-circle mb-3" style="max-width:150px;" alt="Profile Image">
+    {% else %}
+      <img src="{{ url_for('static', filename='images/product_placeholder.png') }}" class="img-fluid rounded-circle mb-3" style="max-width:150px;" alt="Profile Placeholder">
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <input class="form-control" type="file" name="profile_image" accept="image/*">
+      </div>
+      <button type="submit" class="btn btn-success btn-sm w-100">Upload Image</button>
+    </form>
+  </div>
+  <div class="col-md-8">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control" name="username" value="{{ current_user.username }}" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" value="{{ current_user.email }}" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+/*
+ * Custom styles for EcoFinds – Sustainable Second‑Hand Marketplace.
+ *
+ * This stylesheet builds upon Bootstrap 5 to provide a clean,
+ * modern look with subtle animations and responsive layouts.  The
+ * floating action button, card hover effects and other bespoke
+ * elements are defined here.
+ */
+
+body {
+  background-color: #f8faf9;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Navbar brand uses a green accent colour to reflect sustainability */
+.navbar-brand {
+  color: #198754 !important;
+  font-weight: 700;
+}
+
+/* Card hover effect for products */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Floating action button for adding new products */
+.floating-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #198754;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease;
+}
+
+.floating-button:hover {
+  background-color: #146c43;
+  color: #fff;
+}
+
+/* Smaller alert font */
+.alert {
+  font-size: 0.9rem;
+}
+
+/* Utility class for vertical card contents */
+.card-body.d-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Limit width of images in dashboard profile */
+img.rounded-circle {
+  object-fit: cover;
+}

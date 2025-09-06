@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Purchase History</h2>
+{% if purchases %}
+  <div class="row">
+    {% for purchase in purchases %}
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          {% if purchase.product and purchase.product.image_filename %}
+            <img src="{{ url_for('uploaded_file', filename=purchase.product.image_filename) }}" class="card-img-top" alt="{{ purchase.product.title }}">
+          {% else %}
+            <img src="{{ url_for('static', filename='images/product_placeholder.png') }}" class="card-img-top" alt="Product Image">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ purchase.product.title if purchase.product else 'Unknown Product' }}</h5>
+            <p class="card-text text-success mb-1">₹{{ '%.2f'|format(purchase.price) }}</p>
+            <p class="card-text"><small class="text-muted">Purchased on {{ purchase.purchase_time.strftime('%d %b %Y') }}</small></p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>You have not made any purchases yet.</p>
+{% endif %}
+{% endblock %}
