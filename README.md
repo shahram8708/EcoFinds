@@ -120,8 +120,7 @@ Follow these steps to run EcoFinds locally:
 
 ## 📁 Folder Structure
 
-````
-
+```
 EcoFinds/
 │
 ├── app.py              # Main Flask application
@@ -134,9 +133,7 @@ EcoFinds/
 │   ├── index.html      # Homepage
 │   └── ...             # Other views
 └── README.md           # Project documentation
-
 ```
-
 ---
 
 ## 🤝 Contributing
@@ -166,15 +163,7 @@ This project is licensed under the **MIT License** – see the [LICENSE](LICENSE
 ## 📬 Contact / Author
 
 **Shahram**  
-GitHub: [https://github.com/shahram8708](https://github.com/shahram8708)  
-Email: *[optional]*  
-
----
-
-## 🎨 Screenshots / GIFs (Optional)
-
-_Add screenshots of your homepage, product page, cart, or profile page here to showcase the UI._
-
+GitHub: [https://github.com/shahram8708](https://github.com/shahram8708) 
 ---
 
 Made with ❤️ for sustainable shopping enthusiasts.
